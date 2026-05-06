@@ -73,7 +73,7 @@ def hypersphere_exact(n, d):
 #Ex3: parallel code - parallelize for loop
 def sphere_volume_parallel1(n, d, np=10):
     with future.ProcessPoolExecutor(max_workers=np) as executor:
-        tasks = [executor.submit(sphere_volume, n, d) for _ in range(10)]
+        tasks = [executor.submit(sphere_volume, n, d) for _ in range(np)]
         results = [task.result() for task in tasks]
 
     return mean(results)
